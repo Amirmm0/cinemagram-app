@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinemagram</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{box-sizing:border-box;--bg:#f2f3f7;--card:#fff;--tx:#14141b;--mut:#6b6f80;--ac:#e5202e;--bd:#e3e5ec;
+padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0c10;--card:#1a1a22;--tx:#f2f2f6;--mut:#9a9eb0;--bd:#2a2a35}}
+:root[data-theme="dark"]{--bg:#0c0c10;--card:#1a1a22;--tx:#f2f2f6;--mut:#9a9eb0;--bd:#2a2a35}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+.top h1{font-size:20px;margin:0}.top h1 span{color:var(--ac)}
+.top button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:18px;padding:6px 12px;font:inherit;font-size:13px}
+.hero{position:relative;margin:0 14px;height:340px;border-radius:20px;overflow:hidden}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;background:linear-gradient(160deg,hsl(var(--h) 70% 38%),hsl(calc(var(--h) + 40) 60% 12%))}
+.hs.on{opacity:1}
+.hs i{position:absolute;inset:0;display:grid;place-items:center;font-size:150px;opacity:.18;font-style:normal}
+.hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs div{position:relative;background:linear-gradient(transparent,#000a);margin:-18px;padding:40px 18px 34px}
+.hs b{font-size:24px;direction:ltr;display:block;text-align:start}
+.hs small{opacity:.85}
+.dots{position:absolute;bottom:12px;inset-inline:0;display:flex;justify-content:center;gap:6px}
+.dots u{width:7px;height:7px;border-radius:4px;background:#fff6}.dots u.on{width:22px;background:#fff}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:18px 14px 8px;font-weight:700;font-size:17px}
+.sec a{font-size:12px;color:var(--ac);font-weight:400}
+.rw{display:flex;gap:10px;overflow-x:auto;padding:0 14px;scrollbar-width:none}.rw::-webkit-scrollbar{display:none}
+.pc{flex:none;width:112px;cursor:pointer}
+.pi{position:relative;height:166px;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:44px;background:linear-gradient(160deg,hsl(var(--h) 70% 42%),hsl(calc(var(--h) + 40) 60% 14%))}
+.pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.by{position:absolute;top:6px;inset-inline-start:6px;background:#000a;color:#fff;font-size:11px;padding:2px 7px;border-radius:8px}
+.pc b{display:block;font-size:12.5px;margin-top:6px;direction:ltr;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;padding:0 14px}.gr .pc{width:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;scrollbar-width:none}
+.chip{flex:none;padding:7px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+input{width:calc(100% - 28px);margin:6px 14px 12px;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+.empty{color:var(--mut);text-align:center;padding:40px 20px;font-size:14px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}nav button.on{color:var(--ac);font-weight:700}
+.ov{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:9}.ov.on{display:flex}
+.sh{width:100%;background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:80%;overflow:auto}
+.sh h2{margin:0 0 6px;direction:ltr;text-align:start;font-size:20px}
+.sh p{color:var(--mut);margin:6px 0 16px}
+.sh .a{display:flex;gap:10px}.sh button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.sh button.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.note{color:var(--mut);font-size:12px;text-align:center;padding:14px}
+</style>
+</head>
+<body>
+<div class="top"><h1>🎬 Cinema<span>gram</span></h1><button id="join">📢 کانال</button></div>
+<div id="main"></div>
+<nav id="nav"></nav>
+<div class="ov" id="ov"><div class="sh" id="sh"></div></div>
+<script>
+const H={"اکشن":350,"کمدی":40,"درام":265,"ترسناک":0,"علمی‌تخیلی":200,"انیمیشن":150,"هیجانی":300};
+const E={"اکشن":"💥","کمدی":"😂","درام":"🎭","ترسناک":"👻","علمی‌تخیلی":"🚀","انیمیشن":"🧸","هیجانی":"🔍"};
+// [اسم, سال, ژانر, توضیح, (اختیاری) لینک پوستر که اجازه‌ی استفاده‌اش رو دارید]
+const M=[
+["Mad Max: Fury Road",2015,"اکشن","تعقیب‌وگریز بی‌وقفه در صحرا"],
+["John Wick",2014,"اکشن","انتقام یه قاتل بازنشسته"],
+["Gladiator",2000,"اکشن","سرنوشت یه سردار رومی"],
+["The Dark Knight",2008,"اکشن","نبرد بتمن با جوکر"],
+["Mission: Impossible – Fallout",2018,"اکشن","ماموریتی پر از صحنه‌های خطرناک"],
+["The Grand Budapest Hotel",2014,"کمدی","ماجرای خنده‌دار یه هتل افسانه‌ای"],
+["Home Alone",1990,"کمدی","پسری تنها در برابر دو دزد"],
+["Groundhog Day",1993,"کمدی","یه روز که مدام تکرار می‌شه"],
+["Knives Out",2019,"کمدی","معمای قتل با کلی طنز"],
+["Free Guy",2021,"کمدی","شخصیت یه بازی که بیدار می‌شه"],
+["The Shawshank Redemption",1994,"درام","امید و دوستی پشت میله‌های زندان"],
+["Forrest Gump",1994,"درام","زندگی ساده‌ی مردی خاص"],
+["Parasite",2019,"درام","شکاف طبقاتی و ماجرایی غیرمنتظره"],
+["Whiplash",2014,"درام","جاه‌طلبی یه درامر جوان"],
+["The Pursuit of Happyness",2006,"درام","مبارزه‌ی پدری برای آینده‌ی پسرش"],
+["The Conjuring",2013,"ترسناک","پرونده‌های ترسناک یه زوج شکارچی ارواح"],
+["Get Out",2017,"ترسناک","دیدار خانوادگی با رازی ترسناک"],
+["A Quiet Place",2018,"ترسناک","سکوت یعنی زنده موندن"],
+["Hereditary",2018,"ترسناک","رازهای تیره‌ی یه خانواده"],
+["It",2017,"ترسناک","ترس بچه‌ها از یه موجود شوم"],
+["Inception",2010,"علمی‌تخیلی","دزدیدن ایده از توی رویا"],
+["Interstellar",2014,"علمی‌تخیلی","سفر فضایی برای نجات بشر"],
+["The Matrix",1999,"علمی‌تخیلی","واقعیت شاید دروغ باشه"],
+["Arrival",2016,"علمی‌تخیلی","گفتگو با موجودات فضایی"],
+["Dune",2021,"علمی‌تخیلی","حماسه‌ای در سیاره‌ی صحرایی"],
+["Spider-Man: Into the Spider-Verse",2018,"انیمیشن","چند مرد عنکبوتی در یک ماجرا"],
+["Coco",2017,"انیمیشن","سفر به سرزمین مردگان"],
+["Spirited Away",2001,"انیمیشن","دختری در دنیای ارواح"],
+["Inside Out",2015,"انیمیشن","احساسات توی ذهن یه دختر"],
+["Your Name",2016,"انیمیشن","دو غریبه که جاشون عوض می‌شه"],
+["Se7en",1995,"هیجانی","دو کارآگاه و یه قاتل زنجیره‌ای"],
+["Shutter Island",2010,"هیجانی","معمایی در یه بیمارستان دورافتاده"],
+["Gone Girl",2014,"هیجانی","ناپدید شدن یه زن و شک به همسرش"],
+["Prisoners",2013,"هیجانی","جستجوی پدری برای دخترش"],
+["Zodiac",2007,"هیجانی","شکار یه قاتل مرموز"]
+];
+// بزودی: [اسم, تاریخ اکران, ژانر, توضیح] — تاریخ‌ها ممکنه تغییر کنن
+const S=[
+["Jumanji 3","۱۱ دسامبر ۲۰۲۶","کمدی","بازگشت گروه به دنیای بازی"],
+["Avengers: Doomsday","۱۸ دسامبر ۲۰۲۶","اکشن","نبرد قهرمانان مارول با Doctor Doom"],
+["Dune: Part Three","۱۸ دسامبر ۲۰۲۶","علمی‌تخیلی","ادامه‌ی حماسه‌ی علمی‌تخیلی دون"],
+["The Angry Birds Movie 3","۲۳ دسامبر ۲۰۲۶","انیمیشن","ماجراهای جدید پرنده‌های خشمگین"],
+["Avengers: Secret Wars","۱۷ دسامبر ۲۰۲۷","اکشن","فصل پایانی چندجهانی مارول"],
+["The Lord of the Rings: The Hunt for Gollum","۱۷ دسامبر ۲۰۲۷","علمی‌تخیلی","شکار گولوم در سرزمین میانه"]
+];
+const A=[...M.map(f=>({t:f[0],y:f[1],g:f[2],d:f[3],p:f[4],s:0})),...S.map(f=>({t:f[0],y:f[1],g:f[2],d:f[3],p:f[4],s:1}))];
+const HERO=["Inception","Avengers: Doomsday","Parasite","Interstellar","Spirited Away"].map(t=>A.findIndex(f=>f.t===t));
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand()}catch(e){}}
+const $=s=>document.querySelector(s);
+let tab="home",gen="همه",q="",hi=0,timer;
+let L=[];try{L=JSON.parse(localStorage.getItem("cg")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("cg",JSON.stringify(L))}catch(e){}};
+const card=i=>{const f=A[i];return `<div class="pc" data-i="${i}" style="--h:${H[f.g]}"><div class="pi">${f.p?`<img src="${f.p}" alt="">`:E[f.g]}<span class="by">${f.s?"بزودی":f.y}</span></div><b>${f.t}</b></div>`};
+const row=(t,ids)=>`<div class="sec">${t}</div><div class="rw">${ids.map(card).join("")}</div>`;
+const grid=ids=>ids.length?`<div class="gr">${ids.map(card).join("")}</div>`:'<div class="empty">چیزی پیدا نشد 🎬</div>';
+const idx=(fn)=>A.map((f,i)=>fn(f)?i:-1).filter(i=>i>=0);
+function hero(){
+  return `<div class="hero">${HERO.map((i,k)=>{const f=A[i];return `<div class="hs${k===hi?" on":""}" data-i="${i}" style="--h:${H[f.g]}">${f.p?`<img src="${f.p}" alt="">`:`<i>${E[f.g]}</i>`}<div><b>${f.t}</b><small>${f.g} • ${f.y}</small></div></div>`}).join("")}<div class="dots">${HERO.map((_,k)=>`<u class="${k===hi?"on":""}"></u>`).join("")}</div></div>`;
+}
+function view(){
+  clearInterval(timer);let h="";
+  if(tab==="home"){
+    h=hero()+row("⏳ بزودی",idx(f=>f.s));
+    for(const g of Object.keys(H))h+=row(`${E[g]} ${g}`,idx(f=>!f.s&&f.g===g));
+    timer=setInterval(()=>{hi=(hi+1)%HERO.length;document.querySelectorAll(".hs").forEach((e,k)=>e.classList.toggle("on",k===hi));document.querySelectorAll(".dots u").forEach((e,k)=>e.classList.toggle("on",k===hi))},4000);
+  }else if(tab==="search"){
+    h=`<input id="q" placeholder="جستجوی فیلم…" value="${q}" autocomplete="off"><div id="res"></div>`;
+  }else if(tab==="cats"){
+    h=`<div class="chips">${["همه",...Object.keys(H)].map(g=>`<button class="chip${g===gen?" on":""}" data-g="${g}">${g}</button>`).join("")}</div>`+grid(idx(f=>!f.s&&(gen==="همه"||f.g===gen)));
+  }else if(tab==="soon"){
+    h=grid(idx(f=>f.s))+'<div class="note">تاریخ‌ها ممکنه تغییر کنن.</div>';
+  }else{
+    h=grid(idx(f=>L.includes(f.t)));
+    if(!L.length)h='<div class="empty">هنوز چیزی ذخیره نکردی ❤️<br>روی هر فیلم بزن و «ذخیره» رو انتخاب کن.</div>';
+  }
+  $("#main").innerHTML=h;
+  if(tab==="search"){const r=()=>{$("#res").innerHTML=q?grid(idx(f=>f.t.toLowerCase().includes(q))):'<div class="empty">اسم فیلم رو بنویس 🔎</div>'};r();$("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();r()}}
+}
+const T=[["home","🏠","خانه"],["search","🔎","جستجو"],["cats","🎞","دسته‌ها"],["soon","⏳","بزودی"],["saved","❤️","ذخیره‌ها"]];
+function nav(){$("#nav").innerHTML=T.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?"on":""}"><span>${t[1]}</span>${t[2]}</button>`).join("")}
+function sheet(i){
+  const f=A[i],s=L.includes(f.t);
+  $("#sh").innerHTML=`<h2>${f.t}</h2><div style="color:var(--mut);font-size:13px">${f.g} • ${f.s?"اکران: ":""}${f.y}</div><p>${f.d}</p><div class="a"><button class="p" id="sv">${s?"✓ ذخیره شد":"❤️ ذخیره"}</button><button id="sd">📤 ارسال</button></div>`;
+  $("#ov").classList.add("on");
+  $("#sv").onclick=()=>{L=s?L.filter(x=>x!==f.t):[...L,f.t];save();sheet(i);if(tab==="saved")view()};
+  $("#sd").onclick=()=>{const u="https://t.me/share/url?url="+encodeURIComponent("https://t.me/cinemagram_fa")+"&text="+encodeURIComponent("🎬 "+f.t+" — "+f.d);tg&&tg.openTelegramLink?tg.openTelegramLink(u):window.open(u,"_blank")};
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-i]");if(c){sheet(+c.dataset.i);return}
+  if(e.target.id==="ov"){$("#ov").classList.remove("on");return}
+  const t=e.target.closest("nav button");if(t){tab=t.dataset.t;nav();view();scrollTo(0,0);return}
+  const g=e.target.dataset.g;if(g){gen=g;view()}
+});
+$("#join").onclick=()=>{const u="https://t.me/cinemagram_fa";tg&&tg.openTelegramLink?tg.openTelegramLink(u):window.open(u,"_blank")};
+nav();view();
+</script>
+</body>
+</html>
